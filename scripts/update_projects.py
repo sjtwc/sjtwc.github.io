@@ -25,6 +25,7 @@ RECENT_COUNT = 5
 # Repos to exclude from the list
 EXCLUDED_REPOS = {
     f"{USERNAME}.github.io",
+    "sjtwc",
 }
 EXCLUDED_SUBSTRINGS = []
 
