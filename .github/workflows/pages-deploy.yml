@@ -23,6 +23,38 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  update-projects-file:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: 3.x
+
+      - name: Run script to update projects.md
+        run: |
+          python3 scripts/update_projects.py
+        env: 
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit changes
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add _tabs/projects.md
+          # Commit changes only if there are any
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-update: projects.md"
+            git push origin main
+          else
+            echo "No changes to commit."
+          fi
+
   build:
     runs-on: ubuntu-latest
 
